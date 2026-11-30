@@ -6,91 +6,91 @@
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Pydantic v2](https://img.shields.io/badge/Validation-Pydantic%20v2-E92063?style=for-the-badge&logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
-[![Status](https://img.shields.io/badge/Project%20Status-Active%20Architecture%20%2F%20Pitch-success?style=for-the-badge)](#resumen-ejecutivo)
+[![Status](https://img.shields.io/badge/Project%20Status-Active%20Architecture%20%2F%20Pitch-success?style=for-the-badge)](#executive-summary)
 
-> **Plataforma de orquestación y observabilidad en tiempo real para sesiones de rol de mesa (TTRPG) impulsadas por sistemas multi-agente.**
-> Garantiza trazabilidad de extremo a extremo mediante el desacoplamiento estricto entre **narrativa pública** y **telemetría privada de razonamiento**, resolución matemática y tirada de dados **100% determinística**, mutaciones de estado del mundo mediante **diffs JSON direccionados por path** y soporte híbrido con intervención humana en el bucle (*Human-in-the-Loop*).
-
----
-
-> ℹ️ **Nota de Carácter Público y Pitch Técnico:** Este repositorio público funciona exclusivamente como **pitch metodológico, memoria arquitectónica y caso de estudio de sistemas distribuidos y multi-agente**. Documenta los contratos de datos, invariantes de diseño y fundamentos de ingeniería que sustentan el motor de simulación y la consola de observabilidad en tiempo real.
+> **Real-time multi-agent tabletop role-playing game (TTRPG) orchestration and observability platform.**
+> Ensures end-to-end traceability through strict decoupling between **public player narrative** and **private reasoning telemetry**, **100% deterministic rules and dice evaluation**, **path-addressed atomic JSON diff world state mutations**, and **human-in-the-loop (HITL)** hybrid intervention.
 
 ---
 
-## 📋 Resumen Ejecutivo
-
-En los sistemas tradicionales impulsados por Modelos de Lenguaje (LLMs), delegar la totalidad de una simulación dinámica a un único prompt genera alucinaciones en cálculos numéricos, fugas de contexto privado entre participantes y opacidad en la toma de decisiones. 
-
-**Debug And Dragons** reimagina la experiencia del juego de rol de mesa (*Tabletop RPG*) tratándola como un **sistema multi-agente de eventos distribuidos de alta concurrencia**. Cada entidad de la partida (el *Game Master*, los aventureros y los personajes no jugadores) opera como un agente autónomo e independiente con su propia memoria, objetivos ocultos, hoja de personaje y herramientas autorizadas.
-
-La plataforma resuelve tres problemas fundamentales del estado del arte en IA generativa:
-1. **Opacidad de Razonamiento:** Provee una consola de observabilidad en vivo que sincroniza la narración pública con telemetría técnica profunda (cadena de pensamiento, latencia, consumo de tokens y llamadas a herramientas).
-2. **Alucinación Aritmética:** Los LLMs jamás ejecutan operaciones matemáticas ni tiradas de dados internamente; toda resolución de reglas se delega a un sandbox determinístico auditable.
-3. **Rejugabilidad y Auditoría:** Cada cambio en el mundo se emite como una mutación atómica inmutable, permitiendo *time-travel debugging*, inspección de estados históricos y repetición exacta de cualquier sesión.
+> ℹ️ **Public Architecture Pitch & Technical Case Study:** This public repository serves as an **architectural pitch, technical specification, and distributed multi-agent case study**. It documents event contracts, system invariants, and engineering foundations behind the simulation engine and real-time observability console.
 
 ---
 
-## 🏛️ Invariantes Arquitectónicas del Sistema
+## 📋 Executive Summary
 
-La arquitectura de **Debug And Dragons** está regida por cinco principios rectores (*Core Invariants*):
+In traditional LLM implementations, delegating dynamic interactive simulations to a single monolithic prompt inevitably leads to arithmetic hallucinations, catastrophic context leakage across participants, and opaque decision-making.
+
+**Debug And Dragons** reimagines the tabletop role-playing game (*Tabletop RPG*) experience as a **high-concurrency distributed multi-agent event stream**. Every participant in the campaign—the Game Master, adventurers, and non-player characters (NPCs)—operates as an independent, autonomous agent with its own persistent state, hidden motivations, character sheet, and permitted deterministic tools.
+
+The platform addresses three core challenges in the state of the art of generative AI:
+1. **Reasoning Opacity:** Provides a real-time observability console synchronizing clean narrative output with technical telemetry (chain-of-thought, latency, token consumption, and tool invocations).
+2. **Arithmetic Hallucination:** LLMs never compute dice probabilities, damage arithmetic, or inventory balances internally; all rules adjudication is delegated to an auditable deterministic tool sandbox.
+3. **Deterministic Replay & Auditability:** Every world or character mutation is emitted as an immutable, path-addressed JSON diff, enabling *time-travel debugging*, historical state inspection, and bit-for-bit session replays starting from turn zero.
+
+---
+
+## 🏛️ Core Architectural Invariants
+
+The architecture of **Debug And Dragons** is governed by five foundational invariants:
 
 ```mermaid
 flowchart TD
-    subgraph MultiAgentEngine["Motor Multi-Agente & Orquestación"]
-        GM["Game Master Agent\n(Secretos del Entorno & Adjudicación)"]
-        PC["Adventurer Agents\n(Hojas de Personaje & Metas Privadas)"]
-        NPC["NPC Agents\n(Comportamientos Contextuales)"]
+    subgraph MultiAgentEngine["Multi-Agent Engine & Orchestration"]
+        GM["Game Master Agent\n(Environment Secrets & Adjudication)"]
+        PC["Adventurer Agents\n(Character Sheets & Private Goals)"]
+        NPC["NPC Agents\n(Contextual Behavioral Policies)"]
     end
 
-    subgraph DeterministicCore["Capa Determinística (Zero-Hallucination)"]
-        DICE["Motor de Dados & Reglas\n(Evaluador d20 + Seed Logging)"]
-        DIFF["Gestor de Estado por Diffs\n(Atomic JSON Path Mutations)"]
+    subgraph DeterministicCore["Deterministic Core (Zero-Hallucination)"]
+        DICE["Dice & Rules Engine\n(d20 Evaluator + Seed Logging)"]
+        DIFF["State Diff Manager\n(Atomic JSON Path Mutations)"]
     end
 
-    subgraph ObservabilityStream["Canal de Eventos en Tiempo Real"]
-        STREAM["Bus de Eventos (SSE / WebSockets)\nDual-Stream Contract"]
+    subgraph ObservabilityStream["Real-Time Streaming Bus"]
+        STREAM["Event Bus (SSE / WebSockets)\nDual-Stream Contract"]
     end
 
-    subgraph FrontendApp["Consola de Observabilidad (React 19)"]
-        NARRATIVE["Feed Narrativo Público\n(Experiencia del Jugador / Espectador)"]
-        TELEMETRY["Consola DevTools de Telemetría\n(Razonamiento, Diff Viewer, Métricas LLM)"]
+    subgraph FrontendApp["Observability Console (React 19)"]
+        NARRATIVE["Public Narrative Feed\n(Player / Spectator Experience)"]
+        TELEMETRY["DevTools Telemetry Inspector\n(Reasoning, Diff Viewer, LLM Metrics)"]
     end
 
-    GM -->|Petición de Regla / Tirada| DICE
-    PC -->|Acción / Intención| GM
-    NPC -->|Reacción| GM
-    DICE -->|Resultado Verificado| GM
-    GM -->|Mutación de Estado| DIFF
-    GM -->|Evento Emitido| STREAM
-    STREAM -->|Stream Público| NARRATIVE
-    STREAM -->|Stream Privado| TELEMETRY
+    GM -->|Rule / Check Query| DICE
+    PC -->|Action / Intent| GM
+    NPC -->|Reaction / Behavior| GM
+    DICE -->|Verified Outcome| GM
+    GM -->|State Mutation| DIFF
+    GM -->|Emitted Event| STREAM
+    STREAM -->|Public Stream| NARRATIVE
+    STREAM -->|Private Stream| TELEMETRY
 ```
 
-### 1. Desacoplamiento de Doble Flujo (*Dual-Stream Separation*)
-Cada turno orquestado genera dos flujos independientes de datos:
-* **Narrativa Pública:** Prosa inmersiva, diálogos directos y descripciones de escena visibles para los jugadores y espectadores. Protegida contra fugas de *system prompts* o estructuras JSON.
-* **Telemetría Privada:** Contexto técnico reservado para operadores y analistas: resúmenes de razonamiento (*chain-of-thought*), parámetros de entrada/salida de herramientas, desglose de dados (`rolls`, `modifier`, `total`), deltas de estado y tiempos de inferencia.
+### 1. Dual-Stream Separation
+Every orchestrated turn yields two independent, decoupled streams:
+* **Public Narrative:** In-character prose, spoken dialogue, and sensory scene descriptions visible to players and spectators. Hardened against leaks of system prompts or raw telemetry.
+* **Private Telemetry:** Deep technical context for operators, developers, and spectators: post-hoc chain-of-thought reasoning summaries, tool input/output payloads, dice evaluation breakdowns (`rolls`, `modifier`, `total`), state mutation deltas, and inference latency/token metrics.
 
-### 2. Mecánicas y Azar Determinísticos (*Zero-Hallucination Mechanics*)
-Los modelos de lenguaje jamás calculan probabilidades de dados, aritmética de puntos de golpe (*HP*) ni balances de inventario. Toda mecánica de juego se delega a herramientas estrictamente tipadas con validación Pydantic (`rules.roll`, `d20`), registrando semilla aleatoria, fórmula y resultado para una reproducibilidad matemática estricta.
+### 2. Zero-Hallucination Deterministic Mechanics
+LLMs never calculate dice odds, hit points (HP), or coin balances. All game mechanics are delegated to strictly typed Pydantic tool sandboxes (`rules.check`, `d20`), recording the exact random seed, formula expression, and result for complete mathematical reproducibility.
 
-### 3. Mutación de Estado Atómica vía JSON Diffs
-El estado del mundo y de los personajes no muta de forma oculta en memoria global. Cada actualización se emite como un delta direccionado por ruta JSON (`path`, `op`, `value`, `previousValue`), habilitando:
-* Depuración en el tiempo (*time-travel debugging*).
-* Replay determinístico de sesiones completas reconstruyendo el estado desde el evento cero.
-* Almacenamiento eficiente e inmutable en base de datos.
+### 3. Path-Addressed Atomic JSON Diff Mutations
+World and character states never mutate invisibly in mutable global memory. Every change is structured as an atomic delta addressed by JSON path (`path`, `op`, `value`, `previousValue`), facilitating:
+* Time-travel debugging and timeline scrub navigation.
+* Deterministic replay by streaming recorded historical diffs sequentially from turn zero.
+* Append-only immutable database persistence.
 
-### 4. Aislamiento Estricto de Contexto de Agentes
-Cada agente opera en una burbuja de contexto estanca. Un aventurero solo conoce su propia hoja de personaje, su inventario y sus intenciones ocultas; no tiene acceso a los secretos de la trama, a las estadísticas de los monstruos ni a las flags de eventos del Game Master hasta que se revelan públicamente en la escena.
+### 4. Strict Agent Context Isolation
+Each agent functions inside an isolated context boundary. An adventurer only knows their personal character sheet, current inventory, and private goals; they have zero visibility into hidden environmental flags, monster stat blocks, or the Game Master's campaign secrets until explicitly surfaced in the public narrative.
 
-### 5. Intervención Humana en el Bucle (*Human-in-the-Loop*)
-La máquina de estados (modelada mediante **LangGraph**) implementa puntos de control (*checkpoints*) entre turnos. Un usuario humano puede intervenir en cualquier instante para tomar el control de un personaje, ajustar la dificultad como Game Master o inyectar eventos narrativos externos.
+### 5. Human-in-the-Loop (HITL) Interruption
+The cyclic turn orchestrator (modeled via **LangGraph**) supports checkpointing between turns. A human user can step in at any point—pausing the simulation to intervene as a player, take over the Game Master seat, or dynamically introduce custom narrative events.
 
 ---
 
-## 📦 Contrato de Datos del Evento (Schema Contract)
+## 📦 Event Schema Contract
 
-Cada evento distribuido a través de WebSockets o SSE satisface el siguiente contrato estricto de Pydantic v2:
+Every event distributed over the WebSocket or SSE stream strictly adheres to the following Pydantic v2 contract:
 
 ```json
 {
@@ -101,9 +101,9 @@ Cada evento distribuido a través de WebSockets o SSE satisface el siguiente con
   "agentId": "agent-gm",
   "agentRole": "gm",
   "eventType": "action",
-  "narrative": "Un destello plateado recorre el arco de piedra, dejando al descubierto un mecanismo oculto.",
+  "narrative": "A silver line appears beneath the arch, tracing a hidden mechanism.",
   "telemetry": {
-    "reasoning": "La investigación del pícaro superó la CD 15 (resultado 17). Se revela el mecanismo de apertura y se actualiza el estado de la escena.",
+    "reasoning": "The rogue's Investigation check passed DC 15 (result 17). Revealing the release mechanism and mutating scene state.",
     "toolCalls": [
       {
         "tool": "rules.check",
@@ -147,52 +147,38 @@ Cada evento distribuido a través de WebSockets o SSE satisface el siguiente con
 
 ---
 
-## 🛠️ Stack Tecnológico & Arquitectura de Componentes
+## 🛠️ Technology Stack & Component Architecture
 
-| Capa / Dominio | Tecnología | Justificación Técnica y Responsabilidad |
+| Layer / Domain | Technology | Rationale & Responsibility |
 | :--- | :--- | :--- |
-| **Backend Core** | **Python 3.12+ / FastAPI** | Alto rendimiento asíncrono para streaming nativo (SSE / WebSockets) y endpoints REST de gestión de sesiones. |
-| **Modelado de Datos** | **Pydantic v2** | Validación y serialización ultra-rápida (motor Rust) para payloads de eventos y esquemas de agentes. |
-| **Orquestador de Agentes** | **LangGraph** | Gráfos cíclicos con estado (`StateGraph`), gestión de dependencias entre turnos y pausas reactivas (*HITL*). |
-| **Motor de Reglas & Azar** | **`d20` Library + Sandbox** | Evaluación formal de expresiones de dados (`4d6kh3`, `1d20+bonus`), cómputo de modificadores y tiradas auditables. |
-| **Persistencia & Memoria** | **PostgreSQL 16 + `pgvector`** | Almacenamiento relacional de campañas y log inmutable de eventos; búsqueda semántica en memoria lore. |
-| **Streaming / Mensajería** | **Redis 7+ Pub/Sub** | Broker in-memory de alta velocidad para distribución de eventos en tiempo real entre backend y frontend. |
-| **Frontend Console** | **React 19 + TypeScript + Vite** | Interfaz reactiva de renderizado concurrente y tipado estricto para monitoreo en vivo. |
-| **Gestión de Estado UI** | **Zustand** | Almacenamiento reactivo en cliente con amortiguación de eventos de alta frecuencia sin re-renderizados innecesarios. |
-| **Diseño & DevTools** | **Tailwind CSS + shadcn/ui** | Paneles colapsables de inspección de telemetría, visores de JSON estructurados y tema visual inmersivo. |
-| **Trazabilidad LLM** | **OpenTelemetry / Langfuse** | Monitoreo de latencia, seguimiento de costes de tokens y visualización de trazas de ejecución multi-agente. |
+| **Backend Core** | **Python 3.12+ / FastAPI** | High-performance asynchronous execution for native streaming (SSE / WebSockets) and RESTful session management endpoints. |
+| **Data Validation** | **Pydantic v2** | Rust-backed ultra-fast validation and serialization for event payloads, agent configs, and tool schemas. |
+| **Agent Orchestration** | **LangGraph** | Cyclic state graphs (`StateGraph`) managing turn dependencies, agent turn sequencing, and pauseable checkpoints (HITL). |
+| **Rules & Dice Engine** | **`d20` Library + Sandbox** | Formal evaluation of dice notation (`4d6kh3`, `1d20+bonus`), modifier computation, and auditable roll logs. |
+| **Persistence & Memory** | **PostgreSQL 16 + `pgvector`** | Relational integrity for campaigns and immutable JSONB event logs; vector similarity search over world lore and journals. |
+| **Streaming / Message Broker**| **Redis 7+ Pub/Sub** | High-throughput in-memory broker broadcasting real-time events between backend workers and frontend clients. |
+| **Frontend Console** | **React 19 + TypeScript + Vite** | Concurrent rendering, strict type-safety, and modular component architecture for the dual-view live dashboard. |
+| **UI State Management** | **Zustand** | Lightweight client-side reactive store with high-frequency event buffering to eliminate unnecessary full-app re-renders. |
+| **Design & DevTools** | **Tailwind CSS + shadcn/ui** | Accessible glassmorphic UI, collapsible telemetry drawers, and interactive JSON inspectors. |
+| **LLM Observability** | **OpenTelemetry / Langfuse** | Distributed latency tracing, token cost accounting, and multi-agent execution span visualization. |
 
 ---
 
-## 🎯 Mi Rol y Contribución Técnica
+## 🎯 Architectural Role & Engineering Contributions
 
-En este proyecto, lideré el diseño fundacional de la arquitectura de software y los modelos de agentes:
+In this project, I spearheaded the core software architecture and multi-agent system design:
 
-* **Arquitectura de Dominio y Validación con Pydantic v2:** Diseño del árbol de modelos para agentes, estados de escena, bitácoras de tiradas determinísticas y contratos de eventos (`DebugAndDragonsEvent`).
-* **Módulo de Ensamblaje y Aislamiento de Contexto (`ContextAssembler`):** Implementación de las fronteras de seguridad de contexto para evitar fugas cognitivas entre agentes, formateando la historia pública y agregando secretos del GM de forma estrictamente condicionada.
-* **Estrategia de Mutaciones Inmutables por Diffs:** Creación del protocolo de cambios atómicos por ruta JSON para permitir auditoría técnica, repetición exacta de turnos y sincronización reactiva en frontend.
-* **Diseño del Ecosistema de Observabilidad:** Especificación técnica del protocolo de doble flujo que permite a operadores técnicos diagnosticar el razonamiento del modelo mientras los jugadores disfrutan de una experiencia de juego limpia y narrativa.
-
----
-
-## 🌐 Executive Summary (English)
-
-**Debug And Dragons** is a real-time, multi-agent tabletop role-playing game (TTRPG) orchestration and observability platform. 
-
-Instead of relying on a single monolith prompt, every participant—the Game Master, party adventurers, and supporting NPCs—operates as an autonomous AI agent with strictly isolated private contexts, distinct motivations, persistent sheets, and permission-checked tools.
-
-### Key Innovations
-* **Dual-Stream Telemetry Separation:** Slices each turn into public narrative prose for spectators and rich technical telemetry (chain-of-thought, tool arguments, dice rolls, latency, and token metrics) for operators.
-* **Zero-Hallucination Deterministic Mechanics:** LLMs never perform arithmetic or roll dice directly. All rules evaluation is delegated to a typed deterministic `d20` sandbox.
-* **Path-Addressed State Mutation Diffs:** World and character mutations are expressed as atomic JSON diffs (`path`, `op`, `value`, `previousValue`), enabling time-travel inspection and deterministic session replays.
-* **Human-in-the-Loop Interventions:** Stateful cyclic turn graphs orchestrated via LangGraph support pausing at any checkpoint, enabling seamless human takeovers.
+* **Domain Event Modeling & Validation:** Designed the Pydantic v2 model hierarchy for agents, scene states, deterministic dice records, and immutable event streaming schemas (`DebugAndDragonsEvent`).
+* **Context Assembly & Isolation Boundaries (`ContextAssembler`):** Built strict context sanitization boundaries to prevent prompt leaks between agents, formatting public narrative history while injecting role-restricted GM secrets conditionally.
+* **Immutable State Diff Protocol:** Established atomic, path-addressed JSON mutations to guarantee reproducible time-travel debugging, event auditing, and reactive frontend state hydration.
+* **Dual-Stream Observability Design:** Defined the communication protocol separating operator telemetry from immersive narrative feeds, providing deep diagnostic transparency without degrading user immersion.
 
 ---
 
-## 📬 Contacto y Referencias
+## 📬 Contact & References
 
-* **Autor:** Nicolás Snider
-* **Especialidad:** .NET Developer & Software Engineer
+* **Author:** Nicolás Snider
+* **Role:** .NET Developer & Software Engineer
 * **LinkedIn:** [linkedin.com/in/nicolassnider](https://www.linkedin.com/in/nicolassnider/)
-* **Portfolio Web:** [nicolassnider.github.io](https://nicolassnider.github.io)
+* **Portfolio:** [nicolassnider.github.io](https://nicolassnider.github.io)
 * **GitHub:** [github.com/nicolassnider](https://github.com/nicolassnider)

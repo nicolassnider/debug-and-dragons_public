@@ -1,5 +1,7 @@
 # Debug And Dragons (Debug & Dragons) 🐉🎲
 
+> **Trace the magic. Master the quest.**
+
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph%20Multi--Agent-FF6F00?style=for-the-badge)](https://www.langchain.com/langgraph)
